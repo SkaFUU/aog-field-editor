@@ -170,11 +170,7 @@ function onLineClick(e) {
   L.DomEvent.stopPropagation(e);
   clearGhost();
   if (mode || tool) { mapClick(e.latlng); return; }
-  insertPointAt(e.latlng, true);
-}
-// Punkt an der nächsten Stelle der gewählten Grenze einfügen; onLine: auf die Linie gelegt (Klick), sonst genau an latlng (GPS)
-function insertPointAt(latlng, onLine) {
-  const b = bnds[active], q = plane.fwd(latlng.lat, latlng.lng), n = b.pts.length;
+  const b = bnds[active], q = plane.fwd(e.latlng.lat, e.latlng.lng), n = b.pts.length;
   let best = 0, bd = Infinity, bp = null;
   for (let i = 0; i < n; i++) {
     const a = b.pts[i], c = b.pts[(i + 1) % n];
@@ -185,7 +181,7 @@ function insertPointAt(latlng, onLine) {
     if (d < bd) { bd = d; best = i; bp = { e: pe, n: pn }; }
   }
   pushUndo();
-  b.pts.splice(best + 1, 0, onLine ? bp : q);
+  b.pts.splice(best + 1, 0, bp);
   sel = best + 1; selFlag = -1;
   changed(b); drawActive(); drawMarkers(); drawFlags();
 }

@@ -224,7 +224,6 @@ button.tgl.sm { width:auto; flex:none; margin:0; padding:2px 7px; font-size:12px
 .gpsctl a { display:flex; align-items:center; justify-content:center; width:30px; height:30px; color:#333; }
 .gpsctl .ic { width:20px; height:20px; stroke-width:2; }
 .gpsctl a.on { color:#1e90ff; } .gpsctl a.follow { background:#d6e9ff; }
-.gpsctl .gpshere { color:#1e90ff; }
 .gpsacc { display:block; padding:1px 2px 3px; font:600 10px/12px system-ui, sans-serif; color:#555; text-align:center; white-space:nowrap; border-top:1px solid #ccc; }
 .gpsacc.good { color:#1a8f3c; }
 /* Koordinaten eintippen (Grenzpunkt, Fahne) */
@@ -232,3 +231,8 @@ button.tgl.sm { width:auto; flex:none; margin:0; padding:2px 7px; font-size:12px
 input.coordIn { padding:3px 6px; font-size:12.5px; font-variant-numeric:tabular-nums; min-width:0; }
 .fdet input.coordIn { margin-bottom:6px; }
 input.coordIn.bad { border-color:var(--acc); }
+.gpsrow { margin-top:6px; }
+button.gpsbtn { display:inline-flex; align-items:center; gap:5px; padding:3px 9px; font-size:12.5px; }
+button.gpsbtn .ic { width:16px; height:16px; color:#1e90ff; }
+.gpshint { margin-top:3px; color:var(--muted); font-size:11.5px; }
+.fdet .gpsrow { margin:0 0 8px; }

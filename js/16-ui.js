@@ -81,7 +81,7 @@ function updateInfo() {
     if (sel >= 0 && b.pts[sel]) {                        // gewählter Punkt: Koordinaten zum Eintippen/Einfügen
       const [la, lo] = plane.inv(b.pts[sel].e, b.pts[sel].n), i = sel, row = document.createElement('div');
       row.className = 'ptrow'; row.append(t('infoPoint', i, '').replace(/:\s*$/, ':'), coordInput(la, lo, (a, c) => setPointLatLon(i, a, c)));
-      el.append(row);
+      el.append(row, gpsButton((a, c) => setPointLatLon(i, a, c)));
     }
   }
   document.getElementById('btnDel').disabled = sel < 0;
@@ -211,7 +211,7 @@ function renderFlagList(force) {
       note.placeholder = t('phNote'); note.value = f.notes || '';
       note.oninput = () => { f.notes = note.value.replace(/,/g, ' '); flagsDirty = unsaved = true; drawFlags(); };
       note.onchange = () => renderFlagList(true);
-      det.append(co, sw, note);
+      det.append(co, gpsButton((a, c) => { f.lat = a; f.lon = c; flagsDirty = unsaved = true; drawFlags(); renderFlagList(true); }), sw, note);
       wrap.append(det);
     }
     box.append(wrap);
