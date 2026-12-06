@@ -21,6 +21,8 @@ The layout works like Office: tabs at the top for **Field, Boundary, Tracks, Hea
 - Every point is shown on the satellite image. You can drag points, insert them (click the line) or delete them (right-click or Del). Ctrl+Z undoes the last step.
 - While you drag a point, a dashed ghost of the old point and the old boundary stays visible until your next action. The offset is shown as well: direct distance plus east/west and north/south in metres (also when moving flags) – handy if you noted corrections out in the field.
 - Draw a new outer or inner boundary by clicking points on the map.
+- **Enter coordinates:** click a point and its coordinates show on the right – type or paste new ones (e.g. from Google Maps, `48.1234567, 14.1234567`), Enter applies. Works for flags too.
+- **My position:** the button on the left below the zoom shows the device location (the browser asks first). **“Add point here”** puts a boundary point there (Boundary tab), a flag (Flags tab) or a point in the open tool, e.g. while drawing a new outer boundary – so you can walk or drive a boundary. It is only as accurate as the device GPS (phone usually 3–5 m). On Android it gets down to a few cm if an RTK receiver (e.g. ArduSimple on USB) is set as “mock location” through an app like Lefebure NTRIP Client.
 - All boundaries are listed: click a name to edit it (click again to stop editing), the eye shows or hides it, the bin deletes it. Inner boundaries can be marked as **drive-through** (e.g. a ditch or path), and AgOpenGPS builds no U-turn line there.
 - **Split** and **Combine** show the boundary points, a click close to one snaps exactly onto it. The points you set can still be dragged afterwards, they snap to the boundary again.
 - **Split**: click two points (they snap to the boundary when close) – the field is split along that line. Choose: one part stays in the field and the other becomes a new field, or both become new fields (the old one stays or is deleted). AB lines and curves are shortened at the cut line and extended there by 99 m like when they are made, flags go by position, tramlines and boundary tram are cut at the line; rebuild the headland afterwards. Saved right away, with backup.
@@ -56,7 +58,7 @@ The layout works like Office: tabs at the top for **Field, Boundary, Tracks, Hea
 - Checked with real fields: tramlines created by AgOpenGPS come out the same within 0–2 cm.
 
 **Flags**
-- Add, move and delete flags. All flags are listed on the right; click one (in the list or on the map) to show its color, note and coordinates. Selecting the Flags tab shows the flags on the map.
+- Add, move and delete flags. All flags are listed on the right; click one (in the list or on the map) to show its color, note and coordinates (coordinates can be typed in). Selecting the Flags tab shows the flags on the map.
 
 **Field origin (StartFix)** (in the Boundary tab)
 - Move the origin to the field center or to any other point. The new point and the 500 m circle are previewed, you confirm in the side panel. All files in the field folder are converted along with it: boundary, headland, tracks, coverage, tramlines, recorded paths, elevation data and background image.
@@ -144,6 +146,7 @@ Plain HTML, CSS and JavaScript – no build step, no framework (only [Leaflet](h
 | `js/15-measure.js` | Measuring distance, area, angle |
 | `js/16-ui.js` | Ribbon, side panels, controls, language switch |
 | `js/17-maps.js` | Official aerial images by country, your own maps |
+| `js/18-gps.js` | My position, “Add point here” |
 
 The files are loaded in this order and share their functions. `node tools/build-single.js` builds everything into a single `dist/aog-field-editor.html`, e.g. to pass it on or to use it offline. Before publishing, `node tools/stamp.js` adds a content-based version to every CSS/JS link in `index.html` (`?v=…`), so browsers load changed files right away instead of from their cache.
 

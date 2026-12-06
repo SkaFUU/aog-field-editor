@@ -74,11 +74,15 @@ $('btnBndCurve').onclick = makeBoundaryTracks;
 // ---------- Anzeige ----------
 function updateInfo() {
   const b = bnds[active], el = document.getElementById('info');
-  if (!b) el.textContent = !plane ? '–' : bnds.length ? t('noActive') : t('noBoundary');
+  if (el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { }   // beim Tippen der Koordinaten nicht neu aufbauen
+  else if (!b) el.textContent = !plane ? '–' : bnds.length ? t('noActive') : t('noBoundary');
   else {
-    let h = t('infoPts', b.pts.length, fmtNum(area(b.pts) / 10000, 3));
-    if (sel >= 0 && b.pts[sel]) { const [la, lo] = plane.inv(b.pts[sel].e, b.pts[sel].n); h += '<br>' + t('infoPoint', sel, la.toFixed(7) + ', ' + lo.toFixed(7)); }
-    el.innerHTML = h;
+    el.innerHTML = t('infoPts', b.pts.length, fmtNum(area(b.pts) / 10000, 3));
+    if (sel >= 0 && b.pts[sel]) {                        // gewählter Punkt: Koordinaten zum Eintippen/Einfügen
+      const [la, lo] = plane.inv(b.pts[sel].e, b.pts[sel].n), i = sel, row = document.createElement('div');
+      row.className = 'ptrow'; row.append(t('infoPoint', i, '').replace(/:\s*$/, ':'), coordInput(la, lo, (a, c) => setPointLatLon(i, a, c)));
+      el.append(row);
+    }
   }
   document.getElementById('btnDel').disabled = sel < 0;
   document.getElementById('btnUndo').disabled = !undo.length;
@@ -193,9 +197,8 @@ function renderFlagList(force) {
       iconBtn('trash', t('delTitle'), () => deleteFlag(i)));
     wrap.append(row);
     if (i === selFlag) {
-      const det = document.createElement('div'), co = document.createElement('div'), sw = document.createElement('div'), note = document.createElement('input');
+      const det = document.createElement('div'), co = coordInput(f.lat, f.lon, (a, c) => { f.lat = a; f.lon = c; flagsDirty = unsaved = true; drawFlags(); renderFlagList(true); }), sw = document.createElement('div'), note = document.createElement('input');
       det.className = 'fdet';
-      co.className = 'coord'; co.textContent = f.lat.toFixed(7) + ', ' + f.lon.toFixed(7);
       sw.className = 'swatches';
       ['red', 'green', 'purple'].forEach((c, k) => {
         const b = document.createElement('button'), s = document.createElement('span');
@@ -241,6 +244,7 @@ function applyLang(l) {
   if (rootLabel) showRoot(rootLabel);
   if (plane) { renderBndList(); updateInfo(); drawFlags(); drawMarkers(); renderLayerList(); renderNames(); drawLayer('headlines'); }
   if (typeof updateOrthoBtn === 'function') updateOrthoBtn();     // Knopf „Orthofoto …“ (js/17-maps.js)
+  if (typeof gpsUi === 'function') gpsUi();                       // eigene Position (js/18-gps.js)
 }
 document.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => applyLang(b.dataset.lang); });
 applyLang();

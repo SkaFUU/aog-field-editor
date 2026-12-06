@@ -21,6 +21,8 @@ Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Gr
 - Jeder Punkt ist auf dem Satellitenbild sichtbar und lässt sich verschieben, einfügen (Klick auf die Linie) oder löschen (Rechtsklick oder Entf). Strg+Z macht den letzten Schritt rückgängig.
 - Beim Verschieben bleibt ein gestrichelter Schatten des alten Punkts und der alten Grenze sichtbar, bis zur nächsten Aktion. Dazu steht der Versatz da: direkter Abstand sowie Ost/West und Nord/Süd in Metern (auch beim Verschieben von Fahnen) – praktisch, wenn man Korrekturen draußen am Feld notiert hat.
 - Neue Außen- oder Innengrenze zeichnen: Punkte auf die Karte klicken.
+- **Koordinaten eingeben:** Punkt anklicken, rechts stehen seine Koordinaten – eintippen oder einfügen (z. B. aus Google Maps, `48.1234567, 14.1234567`), Enter übernimmt. Geht genauso bei Fahnen.
+- **Eigene Position:** der Knopf links unter dem Zoom zeigt den Standort des Geräts (der Browser fragt vorher). Mit **„Punkt hier setzen“** kommt dort ein Grenzpunkt hin (Register Grenze), eine Fahne (Register Fahnen) oder ein Punkt im offenen Werkzeug, z. B. beim Zeichnen einer neuen Außengrenze – so lässt sich eine Grenze ablaufen oder abfahren. Das ist nur so genau wie das GPS des Geräts (Handy meist 3–5 m). Unter Android geht es auf wenige cm, wenn ein RTK-Empfänger (z. B. ArduSimple per USB) über eine App wie Lefebure NTRIP Client als „simulierter Standort“ eingestellt ist.
 - Alle Grenzen stehen in einer Liste: Namen anklicken zum Bearbeiten (nochmal klicken beendet das), das Auge blendet ein oder aus, der Papierkorb löscht. Innengrenzen lassen sich als **befahrbar** markieren (z. B. Graben oder Weg), dann legt AgOpenGPS dort keine Wendelinie an.
 - „Aus Fahrspur“ legt eine Außengrenze um die bearbeitete Fläche, praktisch für Felder, die ohne Grenze gefahren wurden. Der Regler „Genauigkeit“ bestimmt, ab welcher Richtungsänderung ein Punkt gesetzt wird: links grob mit wenigen Punkten, rechts genau nachgezeichnet. Mit „Seiten ab (m)“ wird jede Feldseite ab dieser Länge als eigene Kurve nachgezogen, so wie sie abgefahren wurde; wo sich die verlängerten Seiten treffen, ist die Ecke, und die zackigen Wendebereiche fallen weg – ein rechteckiges Feld hat dann nur noch 4 Punkte. Die Genauigkeit bestimmt, wie eng die Kurven der Kontur folgen. Ausgegraut, wenn das Feld keine bearbeitete Fläche hat.
 - Bei **Teilen** und **Kombinieren** sind die Grenzpunkte zu sehen, ein Klick in der Nähe rastet genau auf dem Punkt ein. Die gesetzten Punkte lassen sich danach noch verschieben, sie rasten wieder auf der Grenze ein.
@@ -56,7 +58,7 @@ Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Gr
 - Mit echten Feldern geprüft: Die von AgOpenGPS erzeugten Fahrgassen kommen auf 0–2 cm genau gleich heraus.
 
 **Fahnen**
-- Fahnen setzen, verschieben und löschen. Rechts stehen alle Fahnen; ein Klick (in der Liste oder auf der Karte) klappt Farbe, Notiz und Koordinaten auf. Das Register „Fahnen“ blendet die Fahnen auf der Karte ein.
+- Fahnen setzen, verschieben und löschen. Rechts stehen alle Fahnen; ein Klick (in der Liste oder auf der Karte) klappt Farbe, Notiz und Koordinaten auf (Koordinaten lassen sich eintippen). Das Register „Fahnen“ blendet die Fahnen auf der Karte ein.
 
 **Feld-Ursprung (StartFix)** (im Register Grenze)
 - Der Ursprung lässt sich in die Feldmitte oder an eine beliebige Stelle verschieben. Der neue Punkt und der 500-m-Kreis werden vorher angezeigt, bestätigt wird in der Seitenleiste. Alle Dateien im Feldordner werden dabei mit umgerechnet: Grenze, Vorgewende, Spuren, bearbeitete Fläche, Fahrgassen, Pfade, Höhendaten und Hintergrundbild.
@@ -144,6 +146,7 @@ Reines HTML, CSS und JavaScript – ohne Build-Schritt und ohne Framework (nur [
 | `js/15-measure.js` | Messen: Strecke, Fläche, Winkel |
 | `js/16-ui.js` | Register, Seitenleisten, Bedienelemente, Sprachumschaltung |
 | `js/17-maps.js` | Amtliche Luftbilder nach Land, eigene Karten |
+| `js/18-gps.js` | Eigene Position, „Punkt hier setzen“ |
 
 Die Dateien werden in dieser Reihenfolge geladen und teilen sich ihre Funktionen. `node tools/build-single.js` baut alles in eine einzige Datei `dist/aog-field-editor.html`, z. B. zum Weitergeben oder für die Offline-Nutzung. Vor dem Veröffentlichen hängt `node tools/stamp.js` an jeden CSS-/JS-Verweis in `index.html` einen Kennwert aus dem Dateiinhalt (`?v=…`) – so laden Browser geänderte Dateien sofort statt aus dem Zwischenspeicher.
 

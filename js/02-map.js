@@ -170,7 +170,11 @@ function onLineClick(e) {
   L.DomEvent.stopPropagation(e);
   clearGhost();
   if (mode || tool) { mapClick(e.latlng); return; }
-  const b = bnds[active], q = plane.fwd(e.latlng.lat, e.latlng.lng), n = b.pts.length;
+  insertPointAt(e.latlng, true);
+}
+// Punkt an der nächsten Stelle der gewählten Grenze einfügen; onLine: auf die Linie gelegt (Klick), sonst genau an latlng (GPS)
+function insertPointAt(latlng, onLine) {
+  const b = bnds[active], q = plane.fwd(latlng.lat, latlng.lng), n = b.pts.length;
   let best = 0, bd = Infinity, bp = null;
   for (let i = 0; i < n; i++) {
     const a = b.pts[i], c = b.pts[(i + 1) % n];
@@ -181,9 +185,45 @@ function onLineClick(e) {
     if (d < bd) { bd = d; best = i; bp = { e: pe, n: pn }; }
   }
   pushUndo();
-  b.pts.splice(best + 1, 0, bp);
+  b.pts.splice(best + 1, 0, onLine ? bp : q);
   sel = best + 1; selFlag = -1;
   changed(b); drawActive(); drawMarkers(); drawFlags();
+}
+
+// ---------- Koordinaten eingeben (gewählter Grenzpunkt / gewählte Fahne) ----------
+// Erkennt „48.1234567, 14.1234567“, „48.1234567 14.1234567“ und „48,1234567; 14,1234567“
+function parseLatLon(s) {
+  s = String(s).trim();
+  const nums = /\./.test(s) ? s.match(/-?\d+(?:\.\d+)?/g) : (s.match(/-?\d+(?:,\d+)?/g) || []).map(x => x.replace(',', '.'));
+  if (!nums || nums.length !== 2) return null;
+  const la = +nums[0], lo = +nums[1];
+  return isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 ? [la, lo] : null;
+}
+function coordInput(la, lo, apply) {
+  const inp = document.createElement('input');
+  inp.className = 'coordIn'; inp.title = t('coordTitle'); inp.spellcheck = false;
+  inp.value = la.toFixed(7) + ', ' + lo.toFixed(7);
+  const go = () => {
+    const v = parseLatLon(inp.value);
+    if (!v) { inp.classList.add('bad'); setStatus(t('coordBad'), 'err'); return; }
+    const far = distM(plane.lat0, plane.lon0, v[0], v[1]);
+    if (far > 20000) { inp.classList.add('bad'); setStatus(t('coordFar', fmtNum(far / 1000, 1)), 'err'); return; }
+    inp.classList.remove('bad');
+    if (Math.abs(v[0] - la) < 1e-9 && Math.abs(v[1] - lo) < 1e-9) return;
+    apply(v[0], v[1]);
+    if (!map.getBounds().pad(-0.1).contains(v)) map.panTo(v);
+    setStatus(t('coordSet', v[0].toFixed(7) + ', ' + v[1].toFixed(7)), 'ok');
+  };
+  inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') inp.blur(); else if (e.key === 'Escape') { inp.value = la.toFixed(7) + ', ' + lo.toFixed(7); inp.classList.remove('bad'); inp.blur(); } };
+  inp.onchange = go;
+  return inp;
+}
+function setPointLatLon(i, la, lo) {
+  const b = bnds[active];
+  if (!b || !b.pts[i]) return;
+  pushUndo();
+  b.pts[i] = plane.fwd(la, lo); sel = i;
+  changed(b); drawActive(); drawMarkers();
 }
 
 function deletePoint(i) {

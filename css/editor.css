@@ -218,3 +218,17 @@ button.tgl.sm { width:auto; flex:none; margin:0; padding:2px 7px; font-size:12px
   #nav { order:2; } #mapwrap { order:1; min-height:50%; } #props { order:3; }
   #qat .qtxt { display:none; }
 }
+#status.warn { color:var(--warn); }
+/* Eigene Position (js/18-gps.js) */
+.gpsctl { display:flex; flex-direction:column; align-items:stretch; background:#fff; }
+.gpsctl a { display:flex; align-items:center; justify-content:center; width:30px; height:30px; color:#333; }
+.gpsctl .ic { width:20px; height:20px; stroke-width:2; }
+.gpsctl a.on { color:#1e90ff; } .gpsctl a.follow { background:#d6e9ff; }
+.gpsctl .gpshere { color:#1e90ff; }
+.gpsacc { display:block; padding:1px 2px 3px; font:600 10px/12px system-ui, sans-serif; color:#555; text-align:center; white-space:nowrap; border-top:1px solid #ccc; }
+.gpsacc.good { color:#1a8f3c; }
+/* Koordinaten eintippen (Grenzpunkt, Fahne) */
+.ptrow { display:flex; align-items:center; gap:6px; margin-top:4px; white-space:nowrap; }
+input.coordIn { padding:3px 6px; font-size:12.5px; font-variant-numeric:tabular-nums; min-width:0; }
+.fdet input.coordIn { margin-bottom:6px; }
+input.coordIn.bad { border-color:var(--acc); }
