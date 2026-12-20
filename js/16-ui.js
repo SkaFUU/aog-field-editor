@@ -72,6 +72,32 @@ $('btnNewField').onclick = newField;
 $('btnBndCurve').onclick = makeBoundaryTracks;
 
 // ---------- Anzeige ----------
+// Knopf „Auf Fahne setzen“ beim gewählten Grenzpunkt: Liste der Fahnen (nächste zuerst), Klick setzt den Punkt genau auf die Fahne
+let flagPickFor = null;                                  // für welchen Punkt die Liste offen ist
+function flagPick(i, la, lo) {
+  const box = document.createElement('div'), b = document.createElement('button');
+  box.className = 'gpsrow flagpick';
+  b.type = 'button'; b.className = 'gpsbtn';
+  b.innerHTML = '<svg class="ic"><use href="#i-flag"/></svg>';
+  b.append(t('toFlag'));
+  b.title = t('toFlagTitle');
+  const key = active + ':' + i;
+  b.onclick = () => { flagPickFor = flagPickFor === key ? null : key; updateInfo(); };
+  box.append(b);
+  if (flagPickFor === key) {
+    const list = document.createElement('div');
+    list.className = 'fpl';
+    flags.map((f, k) => ({ f, k, d: distM(la, lo, f.lat, f.lon) })).sort((x, y) => x.d - y.d).slice(0, 8).forEach(({ f, k, d }) => {
+      const it = document.createElement('button');
+      it.type = 'button';
+      it.textContent = t('flagTip', k + 1) + (f.notes ? ': ' + f.notes : '') + ' – ' + (d < 1000 ? fmtNum(d, d < 10 ? 2 : 1) + ' m' : fmtNum(d / 1000, 2) + ' km');
+      it.onclick = () => { flagPickFor = null; setPointLatLon(i, f.lat, f.lon); setStatus(t('toFlagSet', k + 1), 'ok'); };
+      list.append(it);
+    });
+    box.append(list);
+  }
+  return box;
+}
 function updateInfo() {
   const b = bnds[active], el = document.getElementById('info');
   if (el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { }   // beim Tippen der Koordinaten nicht neu aufbauen
@@ -82,6 +108,7 @@ function updateInfo() {
       const [la, lo] = plane.inv(b.pts[sel].e, b.pts[sel].n), i = sel, row = document.createElement('div');
       row.className = 'ptrow'; row.append(t('infoPoint', i, '').replace(/:\s*$/, ':'), coordInput(la, lo, (a, c) => setPointLatLon(i, a, c)));
       el.append(row, gpsButton((a, c) => setPointLatLon(i, a, c)));
+      if (flags.length) el.append(flagPick(i, la, lo));
     }
   }
   document.getElementById('btnDel').disabled = sel < 0;
