@@ -23,6 +23,7 @@ The layout works like Office: tabs at the top for **Field, Boundary, Tracks, Hea
 - Draw a new outer or inner boundary by clicking points on the map.
 - **Enter coordinates:** click a point and its coordinates show on the right – type or paste new ones (e.g. from Google Maps, `48.1234567, 14.1234567`), Enter applies. Below, **“Current location”** moves the point to where the device is right now – handy for measuring corners out in the field. Works for flags too. **“Move to flag”** puts a boundary point exactly on a flag (nearest first) – e.g. set flags on the corners in AOG with RTK and snap the boundary to them afterwards.
 - **My position:** the button on the left below the zoom shows the device location live on the map, with its accuracy (the browser asks first). Both are only as accurate as the device GPS (phone usually 3–5 m). On Android it gets down to a few cm if an RTK receiver (e.g. ArduSimple on USB) is set as “mock location” through an app like Lefebure NTRIP Client.
+- **Install as an app:** click **“Install”** at the top right (Chrome/Edge, Windows and Android) – the editor then runs in its own window, starts from the start menu or home screen and works without internet too (only the map stays grey offline). iPhone/iPad: in Safari Share → “Add to Home Screen”.
 - All boundaries are listed: click a name to edit it (click again to stop editing), the eye shows or hides it, the bin deletes it. Inner boundaries can be marked as **drive-through** (e.g. a ditch or path), and AgOpenGPS builds no U-turn line there.
 - **Split** and **Combine** show the boundary points, a click close to one snaps exactly onto it. The points you set can still be dragged afterwards, they snap to the boundary again.
 - **Split**: click two points (they snap to the boundary when close) – the field is split along that line. Choose: one part stays in the field and the other becomes a new field, or both become new fields (the old one stays or is deleted). AB lines and curves are shortened at the cut line and extended there by 99 m like when they are made, flags go by position, tramlines and boundary tram are cut at the line; rebuild the headland afterwards. Saved right away, with backup.
@@ -147,6 +148,8 @@ Plain HTML, CSS and JavaScript – no build step, no framework (only [Leaflet](h
 | `js/16-ui.js` | Ribbon, side panels, controls, language switch |
 | `js/17-maps.js` | Official aerial images by country, your own maps |
 | `js/18-gps.js` | Live position, point to current location |
+| `js/19-pwa.js` | Install as an app (“Install” button) |
+| `sw.js`, `manifest.webmanifest`, `icons/` | App install: service worker (starts offline), app description, icons |
 
 The files are loaded in this order and share their functions. `node tools/build-single.js` builds everything into a single `dist/aog-field-editor.html`, e.g. to pass it on or to use it offline. Before publishing, `node tools/stamp.js` adds a content-based version to every CSS/JS link in `index.html` (`?v=…`), so browsers load changed files right away instead of from their cache.
 

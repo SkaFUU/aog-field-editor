@@ -6,6 +6,7 @@ const out = process.argv[2] || path.join(root, 'dist', 'aog-field-editor.html');
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 html = html.replace(/<link rel="stylesheet" href="(css\/[^"?]+)(?:\?v=[0-9a-f]+)?">/g, (_, f) => '<style>\n' + fs.readFileSync(path.join(root, f), 'utf8') + '</style>');
 html = html.replace(/<script src="(js\/[^"?]+)(?:\?v=[0-9a-f]+)?"><\/script>/g, (_, f) => '<script>\n' + fs.readFileSync(path.join(root, f), 'utf8').replace(/<\/script/gi, '<\\/script') + '</script>');
+html = html.replace(/<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>\n?/g, '');   // App-Installation nur auf der Webseite
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, html);
 console.log('gebaut: ' + out + ' (' + Math.round(html.length / 1024) + ' KB)');

@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AOG Field Editor</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="AOG Editor">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<link rel="stylesheet" href="css/editor.css?v=c9f5620a">
+<link rel="stylesheet" href="css/editor.css?v=1f9b0c6e">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -62,6 +67,7 @@
   <symbol id="i-implement" viewBox="0 0 24 24"><path d="M2 8h20M12 4v4"/><path d="M4.5 8v7l-1 2M9.5 8v7l-1 2M14.5 8v7l-1 2M19.5 8v7l-1 2"/></symbol>
   <symbol id="i-spacing" viewBox="0 0 24 24"><path d="M3.5 5v14M20.5 5v14M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></symbol>
   <symbol id="i-angle" viewBox="0 0 24 24"><path d="M3 20h18M3 20L15 4"/><path d="M10 20a7 7 0 0 0-2.7-5.5"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7v6M9 10.5l3 3 3-3M8 21h8"/></symbol>
   <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 19l3-13 13-2 2 13z"/><path d="M6 15l12-2M5 11l13-2"/></symbol>
 </svg>
 <div id="app">
@@ -72,6 +78,7 @@
       <button id="btnSave" class="qbtn primary" disabled><svg class="ic"><use href="#i-save"/></svg><span class="qtxt" data-i18n="btnSave">Speichern</span></button>
       <button id="btnUndo" class="qbtn" disabled data-i18n-title="btnUndo"><svg class="ic"><use href="#i-undo"/></svg></button>
       <span class="grow"></span>
+      <button id="btnInstall" class="qbtn" hidden data-i18n-title="pwaTitle"><svg class="ic"><use href="#i-install"/></svg><span class="qtxt" data-i18n="pwaInstall">Installieren</span></button>
       <div class="lang"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
     </div>
     <nav id="tabs">
@@ -277,7 +284,7 @@
   <footer id="statusbar"><span id="status"></span><span id="sbCoord"></span></footer>
 </div>
 
-<script src="js/01-i18n.js?v=dd313a96"></script>
+<script src="js/01-i18n.js?v=baed3e02"></script>
 <script src="js/02-map.js?v=e3aee08b"></script>
 <script src="js/03-files.js?v=a1be08fd"></script>
 <script src="js/04-layers.js?v=ec8a2c62"></script>
@@ -295,5 +302,6 @@
 <script src="js/16-ui.js?v=80180ebb"></script>
 <script src="js/17-maps.js?v=8c2318de"></script>
 <script src="js/18-gps.js?v=0cadca04"></script>
+<script src="js/19-pwa.js?v=c42331c0"></script>
 </body>
 </html>
