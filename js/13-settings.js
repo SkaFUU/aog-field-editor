@@ -73,7 +73,7 @@ const PARAMS = {
   covEdge: { label: 'fCovEdge', num: [1, 0], range: [0, 100], hint: () => t('covEdgeHint') },
   smoothW: { label: 'fSmoothW', num: [1, 0], range: [0, 50] },
   smoothRound: { label: 'fSmoothRound', num: [1, 10], range: [10, 60] },
-  hdWidths: { label: 'fWidths', num: [1, 0], hint: () => cfg.tool ? t('toolInfo', fmtNum(cfg.toolWidth - cfg.overlap, 2), fmtNum(cfg.toolWidth, 2), fmtNum(cfg.overlap, 2)) : t('needTool') },
+  hdWidths: { label: 'fWidths', num: [1, 0], hint: () => cfg.tool ? t('toolInfo', uLen(cfg.toolWidth - cfg.overlap, 2), uLen(cfg.toolWidth, 2), uLen(cfg.overlap, 2)) : t('needTool') },
   radius: { label: 'fRadiusS', num: [0.5, 0], range: [0, 30], hint: () => t('radius0') },
   hdKind: { label: 'fKind', seg: true, opts: () => [['curve', t('segCurve')], ['line', t('segLine')], ['track', t('segTrack')]] },
   autoKind: { label: 'fAutoKind', seg: true, opts: () => [[0, t('segCurves')], [1, t('segABs')]] },
@@ -144,12 +144,13 @@ function renderCfg() {
       return;
     }
     if (k === 'hdWidths') el.disabled = !cfg.tool;
+    if (el.type === 'range' && P && P.range && LEN_KEYS.has(k)) el.max = Math.round(toU(P.range[1]));   // Regler-Ende in m oder ft
     if (k === 'vehicle' || k === 'tool' || k === 'sprayer' || document.activeElement === el) return;
-    el.value = String(cfg[k]);
+    el.value = String(LEN_KEYS.has(k) ? toU(cfg[k]) : cfg[k]);
   });
   document.querySelectorAll('[data-seg]').forEach(w => w.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(cfg[w.dataset.seg]))));
   document.querySelectorAll('[data-hint]').forEach(el => { el.textContent = PARAMS[el.dataset.hint].hint(); });
-  $('cfToolInfo').textContent = cfg.tool ? t('toolInfoS', fmtNum(cfg.toolWidth - cfg.overlap, 2)) : '';
+  $('cfToolInfo').textContent = cfg.tool ? t('toolInfoS', uLen(cfg.toolWidth - cfg.overlap, 2)) : '';
   document.querySelectorAll('.cfNoProf').forEach(el => { el.style.display = aogRoot ? 'none' : ''; });
   ['btnHdAround', 'btnHdSlice', 'btnTramRing'].forEach(id => { $(id).disabled = !bnds[0]; });
   ['btnTram'].forEach(id => { $(id).disabled = !list.length; $(id).title = plane && !list.length ? t('needTrack') : ''; });
@@ -159,6 +160,7 @@ function renderCfg() {
   $('btnTramCut').disabled = !(ex.tram && ex.tram.lines.length);
   $('tramInfo').innerHTML = !plane ? '–' : t('tramHave', T ? T.lines.length : 0, T && T.outer.length > 1 ? t('yes') : t('no'));
 }
+const LEN_KEYS = new Set(['hdDist', 'simpTol', 'smoothW', 'radius', 'covEdge', 'trackWidth', 'tramWidth']);   // Längen in m – bei ft umrechnen
 const INT_KEYS = new Set(['autoKind', 'nR', 'nL', 'smoothW', 'smoothRound', 'passes', 'side', 'fillSide', 'hdWidths', 'nA', 'nB', 'withRing', 'ringCount', 'trim', 'fillLines', 'tramTrack', 'tramTrack2']);
 const RERENDER = new Set(['fillLines', 'withRing', 'hdKind', 'impTarget', 'splitMode']);        // diese Umschalter ändern, welche Einstellungen gezeigt werden
 function onCfg(el) {
@@ -168,7 +170,7 @@ function onCfg(el) {
   else if (k === 'sprayer') pickSprayer(v);
   else if (k === 'hdKind') cfg.hdKind = v;
   else {
-    const x = parseFloat(v), P = PARAMS[k];
+    const x = LEN_KEYS.has(k) ? fromU(parseFloat(v)) : parseFloat(v), P = PARAMS[k];
     if (!isFinite(x)) return;
     if (x < (P && P.num ? P.num[1] : k === 'side' || k === 'fillSide' ? -1 : 0)) return;
     cfg[k] = INT_KEYS.has(k) ? Math.round(x) : x;

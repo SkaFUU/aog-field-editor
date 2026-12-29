@@ -268,7 +268,7 @@ function renderLayerList() {
   if (!plane) return;
   EXTRA_DEFS.forEach(([id]) => {
     const n = exCount(id), label = t('L_' + id), box = $('lay-' + (LAYER_TAB[id] || 'ansicht'));
-    const extra = id === 'sections' && n ? ` (${fmtNum(ex.sections.area / 10000, 2)} ha)` : n > 1 ? ` (${n})` : '';
+    const extra = id === 'sections' && n ? ` (${uHa(ex.sections.area / 10000, 2)} ${uA()})` : n > 1 ? ` (${n})` : '';
     const row = document.createElement('div'), eye = document.createElement('button');
     row.className = 'lrow';
     eye.className = 'lbtn' + (layerOn[id] ? ' on' : '');

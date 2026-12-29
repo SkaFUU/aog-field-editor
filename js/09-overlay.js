@@ -91,8 +91,8 @@ function startOverlay() {
       if (!overlay) return esc(t('ovPick'));
       const h = [t('ovShown', esc(overlay.name) + (overlay.polys.length > 1 ? ' (' + t('ovAreas', overlay.polys.length) + ')' : ''))];
       if (cmp && overlay.polys.length > 1) { const m = overlay.polys[ovMatch()]; h.push(esc(t('ovCompareWith', m.name || '?'))); }
-      if (cfg.ovCompare === 1 && cmp) h.push(t('ovCmp', fmtNum(cmp.onlyA, 2), fmtNum(cmp.onlyB, 2), fmtNum(cmp.both, 2)));
-      if (cfg.ovCompare === 1 && cmp && cmp.both >= 0.8 * Math.max(cmp.both + cmp.onlyA, cmp.both + cmp.onlyB)) h.push(t('ovDist', fmtNum(cmp.med, 2), fmtNum(cmp.max, 1)));   // nur bei (fast) gleichem Feld sinnvoll
+      if (cfg.ovCompare === 1 && cmp) h.push(t('ovCmp', uHa(cmp.onlyA, 2), uHa(cmp.onlyB, 2), uHa(cmp.both, 2)));
+      if (cfg.ovCompare === 1 && cmp && cmp.both >= 0.8 * Math.max(cmp.both + cmp.onlyA, cmp.both + cmp.onlyB)) h.push(t('ovDist', uLen(cmp.med, 2), uLen(cmp.max, 1)));   // nur bei (fast) gleichem Feld sinnvoll
       else if (cfg.ovCompare === 1 && !(plane && bnds[0])) h.push(esc(t('ovNoField')));
       h.push(esc(t('ovStays')));
       return h.join('<br>');

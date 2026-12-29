@@ -77,10 +77,10 @@ function startMeasure(isArea) {
     for (let i = 0; i < segs; i++) {
       const j = (i + 1) % pts.length, d = dist(q[i], q[j]);
       len += d;
-      rows.push(`<tr><td>${i + 1}–${j + 1}</td><td>${fmtNum(d, 2)} m</td></tr>`);
+      rows.push(`<tr><td>${i + 1}–${j + 1}</td><td>${uLen(d, 2)} ${uL()}</td></tr>`);
     }
     const ang = angles().map(x => `<tr><td>${t('measAngleAt', x.i + 1)}</td><td>${fmtNum(x.a, 1)}°</td></tr>`);
-    const head = isArea ? t('measArea', fmtNum(Math.abs(fenceSignedArea(q) / 2) / 10000, 4), fmtNum(Math.abs(fenceSignedArea(q) / 2), 0), fmtNum(len, 1)) : t('measDist', fmtNum(len, 2));
+    const head = isArea ? t('measArea', uHa(Math.abs(fenceSignedArea(q) / 2) / 10000, 4), uM2(Math.abs(fenceSignedArea(q) / 2), 0), uLen(len, 1)) : t('measDist', uLen(len, 2));
     return head + `<table class="mtab"><tr><th>${t('measSeg')}</th><th>${t('measLen')}</th></tr>${rows.join('')}${ang.join('')}</table>`;
   };
   const label = (g, a, b, txt) => L.marker(L.latLng((a.lat + b.lat) / 2, (a.lng + b.lng) / 2), { interactive: false,
@@ -101,7 +101,7 @@ function startMeasure(isArea) {
       const last = this.pts[this.pts.length - 1];
       if (last) {
         L.polyline([last, s.ll], { color: col, weight: 2, dashArray: '6 5', interactive: false }).addTo(this.hl);
-        label(this.hl, last, s.ll, fmtNum(mdist(last, s.ll), 1) + ' m' + (s.kind.startsWith('perp') ? ' ⟂' : ''));
+        label(this.hl, last, s.ll, uLen(mdist(last, s.ll), 1) + ' ' + uL() + (s.kind.startsWith('perp') ? ' ⟂' : ''));
       }
     },
     cancelLabel: 'close',
@@ -110,7 +110,7 @@ function startMeasure(isArea) {
       if (isArea && pts.length > 2) L.polygon(pts, { ...style, fillOpacity: .15 }).addTo(g);
       else if (pts.length > 1) L.polyline(pts, style).addTo(g);
       pts.forEach(p => dot(p, '#ffd400').addTo(g));
-      if (!isArea) for (let i = 1; i < pts.length; i++) label(g, pts[i - 1], pts[i], fmtNum(mdist(pts[i - 1], pts[i]), 1) + ' m');   // Teilstrecken
+      if (!isArea) for (let i = 1; i < pts.length; i++) label(g, pts[i - 1], pts[i], uLen(mdist(pts[i - 1], pts[i]), 1) + ' ' + uL());   // Teilstrecken
       pts.forEach((p, i) => numBadge(g, p, i + 1));                     // Punktnummern wie in der Liste
       angles().forEach(x => L.marker(pts[x.i], { interactive: false, icon: L.divIcon({ className: '', html: `<span class="alabel">${fmtNum(x.a, 1)}°</span>`, iconSize: [0, 0] }) }).addTo(g));
     }

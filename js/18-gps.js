@@ -3,7 +3,7 @@
 // Genauigkeit = die des Geräts (Handy 3–5 m; mit RTK-Empfänger als „simulierter Standort“ unter Android wenige cm).
 
 const gps = { watch: null, fix: null, follow: true, layer: L.layerGroup().addTo(map), btn: null, acc: null, busy: false };
-const fmtAcc = a => a < 1 ? fmtNum(a, 2) : a < 10 ? fmtNum(a, 1) : String(Math.round(a));
+const fmtAcc = m => { const a = imp() ? m / FT : m; return a < 1 ? fmtNum(a, 2) : a < 10 ? fmtNum(a, 1) : String(Math.round(a)); };
 
 // --- Live-Anzeige: Knopf links unter dem Zoom ---
 const GpsCtl = L.Control.extend({
@@ -28,7 +28,7 @@ function gpsUi() {
   gps.btn.classList.toggle('follow', on && gps.follow);
   gps.btn.title = t('gpsBtn');
   gps.acc.style.display = on ? '' : 'none';
-  gps.acc.textContent = !gps.fix ? '…' : '± ' + fmtAcc(gps.fix.acc) + ' m';
+  gps.acc.textContent = !gps.fix ? '…' : '± ' + fmtAcc(gps.fix.acc) + ' ' + uL();
   gps.acc.className = 'gpsacc' + (gps.fix && gps.fix.acc <= 0.1 ? ' good' : '');
 }
 function gpsStop() {

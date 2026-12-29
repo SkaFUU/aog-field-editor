@@ -8,7 +8,7 @@ function startHdAround() {
   startTool({
     title: 'btnHdAround', params: ['hdDist', 'hdWidths', 'radius'], hideLayer: 'headland',
     msg: () => !tool.res ? t('hdFail') : tool.rFail ? t('hdRoundTooBig') :
-      t('hdAroundMsg', fmtNum(cfg.hdDist, 1), cfg.radius > 0 ? t('hdRound', fmtNum(cfg.radius, 1)) : t('hdSharp')),
+      t('hdAroundMsg', uLen(cfg.hdDist, 1), cfg.radius > 0 ? t('hdRound', uLen(cfg.radius, 1)) : t('hdSharp')),
     recalc() {
       const hd = aroundRing(F, cfg.hdDist, cfg.radius);
       this.rFail = cfg.radius > 0 && buildAround(F, cfg.hdDist + cfg.radius).length < 4;   // Feld zu schmal für den Radius
@@ -98,14 +98,14 @@ function startHdSlice() {
       const row = document.createElement('div'), nm = document.createElement('span'), m = document.createElement('input'), w = document.createElement('input');
       row.className = 'hdline' + (i === tool.sel ? ' on' : '') + (ln.fail ? ' fail' : '');
       nm.className = 'nm'; nm.textContent = (i + 1) + ' · ' + (ln.kind === 'track' ? ln.name : t(ln.kind === 'line' ? 'segLine' : ln.kind === 'side' ? 'hdSide' : 'segCurve'));
-      m.type = 'number'; m.step = 0.1; m.min = 0; m.value = ln.dist; m.title = t('fDist');
+      m.type = 'number'; m.step = 0.1; m.min = 0; m.value = toU(ln.dist); m.title = t('fDist');
       w.type = 'number'; w.step = 1; w.min = 0; w.title = t('fWidths'); w.placeholder = '×'; w.disabled = !(work() > 0);
       if (work() > 0) { const k = ln.dist / work(); if (Math.abs(k - Math.round(k)) < 1e-6) w.value = Math.round(k); }
-      m.oninput = () => { const v = parseFloat(m.value); if (v >= 0) { ln.dist = v; w.value = ''; tool.recalc(); } };
-      w.oninput = () => { const k = parseFloat(w.value); if (k >= 0 && work() > 0) { ln.dist = Math.round(work() * k * 10) / 10; m.value = ln.dist; tool.recalc(); } };
+      m.oninput = () => { const v = parseFloat(m.value); if (v >= 0) { ln.dist = fromU(v); w.value = ''; tool.recalc(); } };
+      w.oninput = () => { const k = parseFloat(w.value); if (k >= 0 && work() > 0) { ln.dist = Math.round(work() * k * 10) / 10; m.value = toU(ln.dist); tool.recalc(); } };
       row.onclick = ev => { if (ev.target.tagName === 'INPUT') return; selectLine(i); };
       m.onfocus = () => { if (tool.sel !== i) { tool.sel = i; document.querySelectorAll('#toolList .hdline').forEach((r, k) => r.classList.toggle('on', k === i)); redrawTool(); } };
-      row.append(nm, m, document.createTextNode('m'), w, iconBtn('trash', t('delTitle'), () => { lines.splice(i, 1); tool.sel = -1; renderLines(); tool.recalc(); }));
+      row.append(nm, m, document.createTextNode(uL()), w, iconBtn('trash', t('delTitle'), () => { lines.splice(i, 1); tool.sel = -1; renderLines(); tool.recalc(); }));
       box.append(row);
     });
   };
@@ -315,7 +315,7 @@ function startTramRing() {
   startTool({
     title: 'btnTramRing', params: ['ringCount', 'radius'], res: { outer: [], inner: [] },
     msg: () => !tool.res.outer.length ? t('hdFail') : tool.res.rFail ? t('hdRoundTooBig') :
-      t('tramRingMsg', fmtNum(cfg.tramWidth / 2, 2), cfg.radius > 0 ? t('hdRound', fmtNum(cfg.radius, 1)) : t('hdSharp')) +
+      t('tramRingMsg', uLen(cfg.tramWidth / 2, 2), cfg.radius > 0 ? t('hdRound', uLen(cfg.radius, 1)) : t('hdSharp')) +
       (tool.res.count > 1 ? ' ' + t('ringMany', tool.res.count) : '') + (tool.res.count < cfg.ringCount ? ' ' + t('ringFewer') : ''),
     recalc() { this.res = buildTramRing(cfg); redrawTool(); },
     draw: g => { if (layerOn.tramw) drawBands(g, bandPolys(tool.res.extra || [], tool.res, cfg)); drawRing(g, tool.res); },
@@ -350,7 +350,7 @@ function startTramMid() {
   const X = ring.inner.length > 3 ? polyIndex(ring.inner) : F ? polyIndex(F) : null;      // mit Randfahrgasse: endet an ihr
   startTool({
     title: 'btnTramMid', params: [], picks: [], res: { lines: [] },
-    msg: () => tool.picks.length < 2 ? t(tool.picks.length ? 'midPick2' : 'midPick1') : tool.res.lines.length ? t('midMsg', fmtNum(tool.gap, 1), fmtNum(tool.gap / 2, 1)) : t('midFail'),
+    msg: () => tool.picks.length < 2 ? t(tool.picks.length ? 'midPick2' : 'midPick1') : tool.res.lines.length ? t('midMsg', uLen(tool.gap, 1), uLen(tool.gap / 2, 1)) : t('midFail'),
     pick(i) { if (i === 'ring') return; if (this.picks.length >= 2) this.picks = []; this.picks.push(i); this.recalc(); },
     onUndo: () => { tool.picks.pop(); tool.recalc(); },
     recalc() {

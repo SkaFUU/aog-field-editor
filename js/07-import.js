@@ -298,7 +298,7 @@ function startImport(res, fname) {
       const b = document.createElement('button');
       b.className = 'tgl' + (it.on ? ' on' : ''); b.type = 'button';
       const tx = document.createElement('span'); tx.className = 'ell';
-      tx.textContent = (it.role ? expLabel(it.role) : t(it.ab ? 'impAB' : KL[it.kind])) + (it.name && it.name !== expLabel(it.role) ? ' · ' + it.name : '') + (it.kind === 'poly' ? ` (${fmtNum(it.ha, 2)} ha)` : '');
+      tx.textContent = (it.role ? expLabel(it.role) : t(it.ab ? 'impAB' : KL[it.kind])) + (it.name && it.name !== expLabel(it.role) ? ' · ' + it.name : '') + (it.kind === 'poly' ? ` (${uHa(it.ha, 2)} ${uA()})` : '');
       b.append(tx); b.title = tx.textContent;
       b.onclick = () => { const y = sc.scrollTop; it.on = !it.on; redrawTool(); const s2 = document.querySelector('#toolList .scrollList'); if (s2) s2.scrollTop = y; };
       sc.append(b);

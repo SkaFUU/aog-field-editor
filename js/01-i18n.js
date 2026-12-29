@@ -109,7 +109,7 @@ const I18N = {
     gpsErr: 'Keine Position vom Gerät: {0}', gpsWait: 'Standort wird geholt …', gpsFar: 'Der Standort ist mehr als 20 km vom Feld entfernt – Punkt nicht gesetzt.',
     pwaInstall: 'Installieren', pwaTitle: 'Editor als App installieren – eigenes Fenster, Start über Startmenü bzw. Homescreen, startet auch ohne Internet',
     pwaDone: 'Editor als App installiert.', pwaIos: 'iPhone/iPad: in Safari unten auf das Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen.',
-    toFlag: 'Auf Fahne setzen', toFlagTitle: 'Setzt diesen Punkt genau auf eine Fahne (z. B. in AOG mit RTK gesetzt)', toFlagSet: 'Punkt auf Fahne {0} gesetzt.',
+    unitsTitle: 'Maßeinheit: Meter/Hektar oder Fuß/Acres (die Dateien bleiben metrisch)', toFlag: 'Auf Fahne setzen', toFlagTitle: 'Setzt diesen Punkt genau auf eine Fahne (z. B. in AOG mit RTK gesetzt)', toFlagSet: 'Punkt auf Fahne {0} gesetzt.',
     gpsSet: 'Punkt auf den Standort gesetzt (± {0} m).', gpsSetRough: 'Punkt auf den Standort gesetzt (± {0} m) – nur so genau wie das GPS des Geräts.',
     distCenter: 'Abstand zur Feldmitte: <b>{0} m</b>', farthest: 'Weitester Grenzpunkt: <b>{0} m</b>',
     outside500: 'Teile des Felds liegen außerhalb von 500 m – dort findet „Drive In“ das Feld nicht.',
@@ -251,7 +251,7 @@ const I18N = {
     gpsErr: 'No position from the device: {0}', gpsWait: 'Getting location …', gpsFar: 'The location is more than 20 km from the field – point not set.',
     pwaInstall: 'Install', pwaTitle: 'Install the editor as an app – own window, start it from the start menu or home screen, works without internet too',
     pwaDone: 'Editor installed as an app.', pwaIos: 'iPhone/iPad: in Safari tap the share icon at the bottom and choose “Add to Home Screen”.',
-    toFlag: 'Move to flag', toFlagTitle: 'Moves this point exactly onto a flag (e.g. set in AOG with RTK)', toFlagSet: 'Point moved to flag {0}.',
+    unitsTitle: 'Units: metres/hectares or feet/acres (files stay metric)', toFlag: 'Move to flag', toFlagTitle: 'Moves this point exactly onto a flag (e.g. set in AOG with RTK)', toFlagSet: 'Point moved to flag {0}.',
     gpsSet: 'Point set to your location (± {0} m).', gpsSetRough: 'Point set to your location (± {0} m) – only as accurate as the device GPS.',
     distCenter: 'Distance to field center: <b>{0} m</b>', farthest: 'Farthest boundary point: <b>{0} m</b>',
     outside500: 'Parts of the field are more than 500 m away – “Drive In” won’t find the field from there.',
@@ -290,5 +290,23 @@ const I18N = {
 let lang = 'de';
 try { lang = localStorage.getItem('aogLang') || ''; } catch (e) { }
 if (!I18N[lang]) lang = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
-const t = (key, ...args) => String(I18N[lang][key] ?? I18N.de[key] ?? key).replace(/\{(\d)\}/g, (_, i) => args[i]);
+// Maßeinheiten (m | ft): die Dateien bleiben immer metrisch, nur Anzeige und Eingaben werden umgerechnet
+let units = 'metric';
+try { units = localStorage.getItem('aogUnits') === 'imperial' ? 'imperial' : 'metric'; } catch (e) { }
+const FT = 0.3048, imp = () => units === 'imperial';
+const IMP_TXT = [[/(\{\d\}) ?m²/g, '$1 ft²'], [/(\{\d\}) ?m\b/g, '$1 ft'], [/(\{\d\}) ?ha\b/g, '$1 ac'], [/(\{\d\}) ?km\b/g, '$1 mi'], [/\(m\)/g, '(ft)'],
+  [/\b99 m\b/g, '325 ft'], [/\b500 m\b/g, '1640 ft'], [/3–5 m\b/g, '10–16 ft'], [/\b20 km\b/g, '12 mi']];
+const t = (key, ...args) => {
+  let s = String(I18N[lang][key] ?? I18N.de[key] ?? key);
+  if (imp()) IMP_TXT.forEach(([re, to]) => { s = s.replace(re, to); });
+  return s.replace(/\{(\d)\}/g, (_, i) => args[i]);
+};
 const fmtNum = (x, d) => { const s = x.toFixed(d); return lang === 'de' ? s.replace('.', ',') : s; };
+const uL = () => imp() ? 'ft' : 'm', uA = () => imp() ? 'ac' : 'ha';
+const toU = m => imp() ? +(m / FT).toFixed(3) : m, fromU = v => imp() ? v * FT : v;     // Eingabefelder
+const uLen = (m, d) => fmtNum(imp() ? m / FT : m, d);
+const uHa = (ha, d) => fmtNum(imp() ? ha * 2.4710538 : ha, d);
+const uKm = (km, d) => fmtNum(imp() ? km / 1.609344 : km, d);
+const uM2 = (m2, d) => fmtNum(imp() ? m2 / (FT * FT) : m2, d);
+const uDist = m => imp() ? (m < 1609.344 ? uLen(m, m < 30 ? 1 : 0) + ' ft' : uKm(m / 1000, 2) + ' mi')
+  : (m < 1000 ? fmtNum(m, m < 10 ? 2 : 1) + ' m' : fmtNum(m / 1000, 2) + ' km');

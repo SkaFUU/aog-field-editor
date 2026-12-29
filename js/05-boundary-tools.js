@@ -382,7 +382,7 @@ function startBndFromCoverage() {
   if (!layerOn.sections) setLayer('sections', true);
   startTool({
     title: 'btnBndCov', params: ['covPrec', 'covEdge'], res: null, msgHtml: true,
-    msg: () => (tool.res && tool.res.sides ? t('covMsgSides', tool.res.sides, fmtNum(0.05 + 2.95 * rough(), 2), tool.res.length, fmtNum(area(tool.res) / 10000, 2)) : t('covMsg', fmtNum(thr(), 1), tool.res ? tool.res.length : 0, fmtNum(tool.res ? area(tool.res) / 10000 : 0, 2))) + (bnds[0] ? '<br>' + esc(t('covReplace')) : ''),
+    msg: () => (tool.res && tool.res.sides ? t('covMsgSides', tool.res.sides, uLen(0.05 + 2.95 * rough(), 2), tool.res.length, uHa(area(tool.res) / 10000, 2)) : t('covMsg', fmtNum(thr(), 1), tool.res ? tool.res.length : 0, uHa(tool.res ? area(tool.res) / 10000 : 0, 2))) + (bnds[0] ? '<br>' + esc(t('covReplace')) : ''),
     recalc() { this.res = (cfg.covEdge > 0 && sidesBoundary(R, rough(), cfg.covEdge)) || straightEdges(thinByAngle(R, thr(), 1 + 7 * rough()), 0.3 + 2.7 * rough(), cfg.covEdge); redrawTool(); },
     draw: g => {
       if (!tool.res) return;

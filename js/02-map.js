@@ -203,7 +203,7 @@ function coordInput(la, lo, apply) {
     const v = parseLatLon(inp.value);
     if (!v) { inp.classList.add('bad'); setStatus(t('coordBad'), 'err'); return; }
     const far = distM(plane.lat0, plane.lon0, v[0], v[1]);
-    if (far > 20000) { inp.classList.add('bad'); setStatus(t('coordFar', fmtNum(far / 1000, 1)), 'err'); return; }
+    if (far > 20000) { inp.classList.add('bad'); setStatus(t('coordFar', uKm(far / 1000, 1)), 'err'); return; }
     inp.classList.remove('bad');
     if (Math.abs(v[0] - la) < 1e-9 && Math.abs(v[1] - lo) < 1e-9) return;
     apply(v[0], v[1]);
@@ -293,7 +293,7 @@ function askOrigin(la, lo) {
   const d = distM(plane.lat0, plane.lon0, la, lo);
   startTool({
     title: 'hOrigin', params: [], msgHtml: true, okLabel: 'apply',
-    msg: () => esc(t('confirmOrigin', d.toFixed(0))).replace(/\n/g, '<br>'),
+    msg: () => esc(t('confirmOrigin', uLen(d, 0))).replace(/\n/g, '<br>'),
     draw: g => {
       L.circle([la, lo], { radius: 500, color: '#ffd400', weight: 2, dashArray: '8 6', fill: false, interactive: false }).addTo(g);
       dot(L.latLng(la, lo), '#ffd400').addTo(g);

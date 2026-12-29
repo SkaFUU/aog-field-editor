@@ -90,7 +90,7 @@ function flagPick(i, la, lo) {
     flags.map((f, k) => ({ f, k, d: distM(la, lo, f.lat, f.lon) })).sort((x, y) => x.d - y.d).slice(0, 8).forEach(({ f, k, d }) => {
       const it = document.createElement('button');
       it.type = 'button';
-      it.textContent = t('flagTip', k + 1) + (f.notes ? ': ' + f.notes : '') + ' – ' + (d < 1000 ? fmtNum(d, d < 10 ? 2 : 1) + ' m' : fmtNum(d / 1000, 2) + ' km');
+      it.textContent = t('flagTip', k + 1) + (f.notes ? ': ' + f.notes : '') + ' – ' + uDist(d);
       it.onclick = () => { flagPickFor = null; setPointLatLon(i, f.lat, f.lon); setStatus(t('toFlagSet', k + 1), 'ok'); };
       list.append(it);
     });
@@ -103,7 +103,7 @@ function updateInfo() {
   if (el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { }   // beim Tippen der Koordinaten nicht neu aufbauen
   else if (!b) el.textContent = !plane ? '–' : bnds.length ? t('noActive') : t('noBoundary');
   else {
-    el.innerHTML = t('infoPts', b.pts.length, fmtNum(area(b.pts) / 10000, 3));
+    el.innerHTML = t('infoPts', b.pts.length, uHa(area(b.pts) / 10000, 3));
     if (sel >= 0 && b.pts[sel]) {                        // gewählter Punkt: Koordinaten zum Eintippen/Einfügen
       const [la, lo] = plane.inv(b.pts[sel].e, b.pts[sel].n), i = sel, row = document.createElement('div');
       row.className = 'ptrow'; row.append(t('infoPoint', i, '').replace(/:\s*$/, ':'), coordInput(la, lo, (a, c) => setPointLatLon(i, a, c)));
@@ -137,11 +137,11 @@ function updateInfo() {
     let far = 0;
     bnds[0].pts.forEach(p => { const [a, c] = plane.inv(p.e, p.n); far = Math.max(far, distM(plane.lat0, plane.lon0, a, c)); });
     const cen = centroid(bnds[0].pts), [ca, co] = plane.inv(cen.e, cen.n);
-    h += '<br>' + t('distCenter', distM(plane.lat0, plane.lon0, ca, co).toFixed(0));
-    h += '<br>' + t('farthest', far.toFixed(0));
+    h += '<br>' + t('distCenter', uLen(distM(plane.lat0, plane.lon0, ca, co), 0));
+    h += '<br>' + t('farthest', uLen(far, 0));
     if (far > 500) h += '<br><span class="warn">' + t('outside500') + '</span>';
   }
-  if (originChanged()) h += '<br><span class="warn">' + t('movedBy', distM(diskPlane.lat0, diskPlane.lon0, plane.lat0, plane.lon0).toFixed(0)) + '</span>';
+  if (originChanged()) h += '<br><span class="warn">' + t('movedBy', uLen(distM(diskPlane.lat0, diskPlane.lon0, plane.lat0, plane.lon0), 0)) + '</span>';
   oi.innerHTML = h;
 }
 
@@ -268,10 +268,19 @@ function applyLang(l) {
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   updateTitle(); markTrackRows(); renderCfg(); if (tool) updateToolbox();
   document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  document.querySelectorAll('[data-units]').forEach(b => b.classList.toggle('on', b.dataset.units === units));
   if (rootLabel) showRoot(rootLabel);
   if (plane) { renderBndList(); updateInfo(); drawFlags(); drawMarkers(); renderLayerList(); renderNames(); drawLayer('headlines'); }
   if (typeof updateOrthoBtn === 'function') updateOrthoBtn();     // Knopf „Orthofoto …“ (js/17-maps.js)
   if (typeof gpsUi === 'function') gpsUi();                       // eigene Position (js/18-gps.js)
 }
 document.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => applyLang(b.dataset.lang); });
+// Maßeinheiten m | ft (gemerkt im Browser); offene Werkzeuge neu aufbauen, damit Eingaben und Beschriftungen passen
+function setUnits(u) {
+  units = u; try { localStorage.setItem('aogUnits', u); } catch (e) { }
+  applyLang();
+  if (tool && tool.recalc) tool.recalc();
+  if (tool) updateToolbox();
+}
+document.querySelectorAll('[data-units]').forEach(b => { b.onclick = () => setUnits(b.dataset.units); });
 applyLang();

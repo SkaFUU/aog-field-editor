@@ -136,7 +136,7 @@ function startSplit() {
   if (!(rootHandle && dirHandle && currentField && bnds[0])) { setStatus(t('needSavedField'), 'err'); return; }
   const R = bnds[0].pts, orig = currentField, C = ['#ffd400', '#00e5ff'];
   let pts = [], parts = null, keep = 0, names = [orig + ' 2', orig + ' 1'], busy = false;
-  const ha = P => fmtNum(area(P) / 10000, 2);
+  const ha = P => uHa(area(P) / 10000, 2);
   const nameOk = (nm, other) => !!nm.trim() && !/[\\/:*?"<>|]/.test(nm) && !fieldNames.some(x => x.toLowerCase() === nm.trim().toLowerCase()) && nm.trim().toLowerCase() !== (other || '').trim().toLowerCase();
   const list = () => {
     const box = $('toolList'); box.innerHTML = '';
@@ -288,7 +288,7 @@ function startCombine() {
       if (!other) return esc(t('combPickField'));
       if (!O) return '<span class="warn">' + esc(t('combNoBnd', other.name)) + '</span>';
       if (pts.length < 4) return esc(t(['combPick1', 'combPick2', 'combPick3', 'combPick4'][pts.length]));
-      const h = [t('combResult', fmtNum(area(merged) / 10000, 2), fmtNum(area(A) / 10000, 2), fmtNum((area(O)) / 10000, 2)), esc(t('pinHint')), esc(t('combInfo', orig, other.name))];
+      const h = [t('combResult', uHa(area(merged) / 10000, 2), uHa(area(A) / 10000, 2), uHa((area(O)) / 10000, 2)), esc(t('pinHint')), esc(t('combInfo', orig, other.name))];
       if (!nameOk()) h.push('<span class="warn">' + esc(t('splitBadName')) + '</span>');
       return h.join('<br>');
     },

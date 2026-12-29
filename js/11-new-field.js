@@ -27,14 +27,14 @@ function showMove(a, b) {
   L.polyline([LL(A), LL(B)], st).addTo(moveLayer);
   L.polyline([LL(A), LL(C), LL(B)], { ...st, weight: 1.5, dashArray: '4 4' }).addTo(moveLayer);
   const lab = (p, txt, cls) => L.marker(p, { interactive: false, icon: L.divIcon({ className: '', html: `<span class="mvlabel${cls || ''}">${txt}</span>`, iconSize: [0, 0] }) }).addTo(moveLayer);
-  const ew = Math.abs(de) >= 0.005 ? t(de > 0 ? 'dirE' : 'dirW') + ' ' + fmtNum(Math.abs(de), 2) + ' m' : '';
-  const ns = Math.abs(dn) >= 0.005 ? t(dn > 0 ? 'dirN' : 'dirS') + ' ' + fmtNum(Math.abs(dn), 2) + ' m' : '';
+  const ew = Math.abs(de) >= 0.005 ? t(de > 0 ? 'dirE' : 'dirW') + ' ' + uLen(Math.abs(de), 2) + ' ' + uL() : '';
+  const ns = Math.abs(dn) >= 0.005 ? t(dn > 0 ? 'dirN' : 'dirS') + ' ' + uLen(Math.abs(dn), 2) + ' ' + uL() : '';
   const px = map.latLngToContainerPoint(LL(A)).distanceTo(map.latLngToContainerPoint(LL(B)));
   if (px >= 120) {                                              // groß genug: an den Seiten beschriften
-    lab(mid(A, B), '<b>' + fmtNum(d, 2) + ' m</b>');
+    lab(mid(A, B), '<b>' + uLen(d, 2) + ' ' + uL() + '</b>');
     if (ew) lab(mid(A, C), ew);
     if (ns) lab(mid(C, B), ns);
-  } else lab(LL(B), '<b>' + fmtNum(d, 2) + ' m</b><br>' + [ew, ns].filter(Boolean).join(' · '), ' box');   // klein: ein Kästchen neben dem Punkt
+  } else lab(LL(B), '<b>' + uLen(d, 2) + ' ' + uL() + '</b><br>' + [ew, ns].filter(Boolean).join(' · '), ' box');   // klein: ein Kästchen neben dem Punkt
 }
 
 // --- Neues Feld (wie „Neues Feld“ in AgOpenGPS: Ordner mit Field.txt und leeren Dateien) ---

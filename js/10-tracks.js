@@ -162,7 +162,7 @@ function startSmooth(idx) {
   startTool({
     title: 'btnSmooth', params: () => tool && tool.sec ? ['smoothRound'] : ['smoothW'],
     result: null, picks: [], sec: null, showPts: true, bndOption: true, bndPlan: null,
-    msg: () => tool.picks.length === 1 ? t('smoothPick2') : tool.sec ? t('smoothSectionMsg', cfg.smoothRound) : t('smoothPickMsg', cfg.smoothW),
+    msg: () => tool.picks.length === 1 ? t('smoothPick2') : tool.sec ? t('smoothSectionMsg', cfg.smoothRound) : t('smoothPickMsg', uLen(cfg.smoothW, 0)),
     recalc: () => recompute(),
     onClick: p => {
       // Klick rastet auf dem nächsten Punkt der Kurve ein
