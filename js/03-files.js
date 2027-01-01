@@ -143,6 +143,9 @@ function shiftElevation(txt) {
   const { l, k } = replaceStartFix(txt);
   for (let i = k >= 0 ? k + 2 : 0; i < l.length; i++) {
     const w = l[i].split(',');
+    // AgOpenGPS schreibt Easting/Northing mit "N2" – ab 1000 m mit Tausenderkomma (1,234.56). Die übrigen Felder haben keins,
+    // also liegen die Teile zwischen Qualität und den letzten zwei Werten (Heading, Roll); sie werden ohnehin neu berechnet.
+    if (w.length > 8) w.splice(4, w.length - 6, '0', '0');
     if (w.length >= 6 && w.slice(0, 6).every(x => x.trim() !== '' && isFinite(+x))) {
       const p = plane.fwd(+w[0], +w[1]); w[4] = r3(p.e); w[5] = r3(p.n); l[i] = w.join(',');
     }

@@ -12,6 +12,7 @@ Die einzelnen Werkzeuge beschreibt die [README](../README.de.md). Sie gilt ergä
 - **A1.4** Felddaten verlassen das Gerät nie. Aus dem Internet kommen nur Karten und die Kartenbibliothek. Es gibt keine Nutzungsstatistik.
 - **A1.5** Ungespeicherte Änderungen gehen beim Wechsel des Feldes nicht ohne Nachfrage verloren. Ein Feld wird nur nach Nachfrage gelöscht.
 - **A1.6** Ein neues Feld lässt sich anlegen, umbenennen und löschen, und AgOpenGPS kann es verwenden.
+- **A1.7** Beim Verschieben des Feld-Ursprungs werden alle Dateien mit Ortskoordinaten umgerechnet. In `Elevation.txt` bleiben dabei alle 8 Spalten erhalten, auch wenn AgOpenGPS Easting oder Northing ab 1000 m mit Tausenderkomma geschrieben hat (z. B. `1,234.56` oder `-1,234.56`).
 
 ## 2 Werkzeuge
 
