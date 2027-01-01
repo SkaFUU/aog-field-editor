@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/tramlines.jpg" width="900" alt="Fahrgassen auf einem Feld">
+  <img src="docs/screenshots/tramlines-de.jpg" width="900" alt="Fahrgassen auf einem Feld">
 </p>
 
 Ein Editor im Browser für Felder aus [AgOpenGPS](https://github.com/AgOpenGPS-Official/AgOpenGPS). Er öffnet den Feldordner direkt, zeigt alles auf einem Satellitenbild und schreibt die Dateien im Format von AgOpenGPS zurück. Ein Umweg über KML ist nicht nötig.
@@ -29,7 +29,7 @@ Der Editor ist **eine einzige HTML-Datei**. Er braucht keine Installation und ke
 
 | Grenze mit Feld-Ursprung und 500-m-Kreis | Fahnen & Messen |
 |---|---|
-| <img src="docs/screenshots/boundary.jpg" alt=""> | <img src="docs/screenshots/flags.jpg" alt=""> |
+| <img src="docs/screenshots/boundary-de.jpg" alt=""> | <img src="docs/screenshots/flags-de.jpg" alt=""> |
 
 ## Funktionen
 
