@@ -1,12 +1,35 @@
-# AOG Field Editor
+<p align="center">
+  <img src="icons/icon-192.png" width="96" alt="AOG Field Editor">
+</p>
 
-🇦🇹 [Deutsche Version](README.de.md)
+<h1 align="center">AOG Field Editor</h1>
+
+<p align="center">
+  <b>Edit AgOpenGPS fields right in the browser – boundary, tracks, headland, tramlines, flags.</b><br>
+  <a href="https://skafuu.github.io/aog-field-editor/"><b>▶ Open the editor</b></a> · <a href="README.de.md">🇦🇹 Deutsche Version</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/AgOpenGPS-fields-2ea043" alt="AgOpenGPS">
+  <img src="https://img.shields.io/badge/runs%20in-browser-1f6feb" alt="Browser">
+  <img src="https://img.shields.io/badge/install-none-8957e5" alt="No install">
+  <img src="https://img.shields.io/badge/DE%20%7C%20EN-m%20%7C%20ft-d29922" alt="DE EN">
+  <img src="https://img.shields.io/github/license/SkaFUU/aog-field-editor" alt="MIT">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/tramlines.jpg" width="900" alt="Tramlines on a field">
+</p>
 
 A browser-based editor for [AgOpenGPS](https://github.com/AgOpenGPS-Official/AgOpenGPS) fields. It opens the field folder directly, shows everything on a satellite map and writes the files back in AgOpenGPS format, with no detour through KML.
 
 **▶ Use it here: https://skafuu.github.io/aog-field-editor/**
 
 The editor is **a single HTML file**. It needs no installation and no server, and it never sends your field data anywhere. The only things loaded from the internet are the map tiles and the map library [Leaflet](https://leafletjs.com/). The interface is available in **English and German**: it follows your browser language, and you can switch with **DE | EN** at the top.
+
+| Boundary with field origin and 500 m circle | Flags & Measure |
+|---|---|
+| <img src="docs/screenshots/boundary.jpg" alt=""> | <img src="docs/screenshots/flags.jpg" alt=""> |
 
 ## Features
 

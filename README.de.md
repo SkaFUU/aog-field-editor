@@ -1,12 +1,35 @@
-# AOG Field Editor
+<p align="center">
+  <img src="icons/icon-192.png" width="96" alt="AOG Field Editor">
+</p>
 
-🇬🇧 [English version](README.md)
+<h1 align="center">AOG Field Editor</h1>
+
+<p align="center">
+  <b>AgOpenGPS-Felder direkt im Browser bearbeiten – Grenze, Spuren, Vorgewende, Fahrgassen, Fahnen.</b><br>
+  <a href="https://skafuu.github.io/aog-field-editor/"><b>▶ Editor öffnen</b></a> · <a href="README.md">🇬🇧 English version</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/AgOpenGPS-fields-2ea043" alt="AgOpenGPS">
+  <img src="https://img.shields.io/badge/runs%20in-browser-1f6feb" alt="Browser">
+  <img src="https://img.shields.io/badge/install-none-8957e5" alt="No install">
+  <img src="https://img.shields.io/badge/DE%20%7C%20EN-m%20%7C%20ft-d29922" alt="DE EN">
+  <img src="https://img.shields.io/github/license/SkaFUU/aog-field-editor" alt="MIT">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/tramlines.jpg" width="900" alt="Fahrgassen auf einem Feld">
+</p>
 
 Ein Editor im Browser für Felder aus [AgOpenGPS](https://github.com/AgOpenGPS-Official/AgOpenGPS). Er öffnet den Feldordner direkt, zeigt alles auf einem Satellitenbild und schreibt die Dateien im Format von AgOpenGPS zurück. Ein Umweg über KML ist nicht nötig.
 
 **▶ Hier direkt benutzen: https://skafuu.github.io/aog-field-editor/**
 
 Der Editor ist **eine einzige HTML-Datei**. Er braucht keine Installation und keinen Server und schickt keine Felddaten ins Internet. Aus dem Internet lädt er nur die Kartenbilder und die Kartenbibliothek [Leaflet](https://leafletjs.com/). Die Oberfläche gibt es auf **Deutsch und Englisch**: Sie richtet sich nach der Sprache des Browsers und lässt sich oben mit **DE | EN** umschalten.
+
+| Grenze mit Feld-Ursprung und 500-m-Kreis | Fahnen & Messen |
+|---|---|
+| <img src="docs/screenshots/boundary.jpg" alt=""> | <img src="docs/screenshots/flags.jpg" alt=""> |
 
 ## Funktionen
 
